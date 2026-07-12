@@ -1,0 +1,54 @@
+const galleryItems = [
+  // Add gallery items here. Example:
+  // { type: "image", src: "assets/your-photo.jpg", title: "Crochet creation", caption: "Made by hand" },
+  // { type: "video", src: "assets/your-video.mp4", title: "Behind the stitches", caption: "A work in progress" }
+];
+
+const gallery = document.querySelector("#gallery");
+const emptyState = document.querySelector("#gallery-empty");
+
+galleryItems.forEach((item) => {
+  const figure = document.createElement("figure");
+  figure.className = "gallery-card reveal";
+  const media = document.createElement(item.type === "video" ? "video" : "img");
+  media.src = item.src;
+  media.loading = "lazy";
+  if (item.type === "video") {
+    media.controls = true;
+    media.preload = "metadata";
+  } else {
+    media.alt = item.title || "A crochet creation by Neha";
+  }
+  const caption = document.createElement("figcaption");
+  const title = document.createElement("h3");
+  title.textContent = item.title || "Handmade creation";
+  const description = document.createElement("p");
+  description.textContent = item.caption || "Made with care by Neha";
+  caption.append(title, description);
+  figure.append(media, caption);
+  gallery.append(figure);
+});
+
+if (galleryItems.length) emptyState.classList.add("hidden");
+
+const menuButton = document.querySelector(".menu-button");
+const navigation = document.querySelector("#site-nav");
+menuButton.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  navigation.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+document.querySelector("#year").textContent = new Date().getFullYear();
