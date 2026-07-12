@@ -78,3 +78,26 @@ const instagramEmbedScript = document.createElement("script");
 instagramEmbedScript.async = true;
 instagramEmbedScript.src = "https://www.instagram.com/embed.js";
 document.body.append(instagramEmbedScript);
+
+const previousReels = document.querySelector(".carousel-previous");
+const nextReels = document.querySelector(".carousel-next");
+
+function updateCarouselButtons() {
+  const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+  previousReels.disabled = gallery.scrollLeft <= 4;
+  nextReels.disabled = gallery.scrollLeft >= maxScroll - 4;
+}
+
+function moveCarousel(direction) {
+  const firstCard = gallery.firstElementChild;
+  if (!firstCard) return;
+  const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
+  const visibleCards = window.matchMedia("(max-width: 560px)").matches ? 1 : 3;
+  gallery.scrollBy({ left: direction * (firstCard.getBoundingClientRect().width + gap) * visibleCards, behavior: "smooth" });
+}
+
+previousReels.addEventListener("click", () => moveCarousel(-1));
+nextReels.addEventListener("click", () => moveCarousel(1));
+gallery.addEventListener("scroll", updateCarouselButtons, { passive: true });
+window.addEventListener("resize", updateCarouselButtons);
+updateCarouselButtons();

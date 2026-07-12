@@ -43,7 +43,11 @@
 
     <section class="section creations" id="creations">
       <div class="section-heading reveal"><div><p class="eyebrow">From Instagram</p><h2>Latest creations</h2></div><p>Watch the newest reels, tiny details, happy colours, and pieces made one careful stitch at a time.</p></div>
-      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <div class="reel-carousel">
+        <button class="carousel-button carousel-previous" type="button" aria-label="Show previous Instagram reels" disabled>&larr;</button>
+        <div class="gallery" id="gallery" aria-live="polite" tabindex="0" aria-label="Instagram reels carousel"></div>
+        <button class="carousel-button carousel-next" type="button" aria-label="Show next Instagram reels">&rarr;</button>
+      </div>
       <div class="empty-gallery" id="gallery-empty">
         <span>✦</span><h3>See the latest stitches</h3><p>Until the gallery is filled, see Neha’s newest work on Instagram.</p>
         <a class="button secondary" href="https://www.instagram.com/51huesandthreads/" target="_blank" rel="noreferrer">Visit @51huesandthreads</a>
@@ -73,6 +77,7 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
 
 
